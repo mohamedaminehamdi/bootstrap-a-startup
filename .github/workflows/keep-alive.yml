@@ -1,0 +1,36 @@
+# Keep-alive: calls the ping RPC every 2 days. On the Amplify Basic plan a Gen 3 backend with no use for 7 days pauses
+# and needs a manual `aws amplifygen3 backend resume` (docs/DEPLOY.md, "Keep-alive"). ping is cheap and also sweeps
+# ended pages' email hashes. Never point anything more frequent at the backend (BCU-hours).
+# Needs two repository VARIABLES (Settings > Secrets and variables > Actions > Variables), both public values:
+#   DATA_API_URL      the production Data API base URL, without /rest/rpc
+#   PUBLISHABLE_KEY   the production publishable key (the browser has it anyway; no secret here)
+# A failed run emails the repo owner: then check the backend in the console (it may already be paused).
+name: keep-alive
+
+on:
+  schedule:
+    - cron: '23 7 */2 * *' # 07:23 UTC on odd days of the month: never more than 2 days apart
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    if: vars.DATA_API_URL != ''  # skipped until the first deploy sets the variables, so no failure emails before then
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call ping
+        env:
+          URL: ${{ vars.DATA_API_URL }}
+          KEY: ${{ vars.PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "Set the repository variables DATA_API_URL and PUBLISHABLE_KEY first."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error --max-time 60 \
+            --retry 3 --retry-delay 30 --retry-all-errors \
+            -X POST "${URL%/}/rest/rpc/ping" \
+            -H "apikey: $KEY" -H 'content-type: application/json' -d '{}' | tee ping.json
+          grep -q '"ok": *true' ping.json

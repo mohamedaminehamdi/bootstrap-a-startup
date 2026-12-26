@@ -1,0 +1,14 @@
+{
+  "name": "test-screening",
+  "owner": {
+    "name": "the Test Screening contributors"
+  },
+  "plugins": [
+    {
+      "name": "test-screening",
+      "source": "./",
+      "description": "Rehearse your launch on a simulated crowd, then test it on real people."
+    }
+  ],
+  "description": "Rehearse your launch on a simulated crowd, then test it on real people."
+}

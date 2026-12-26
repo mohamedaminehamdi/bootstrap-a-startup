@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from src/contracts by tests/skills.test.ts (UPDATE_SCHEMAS=1 npx vitest run tests/skills.test.ts). Do not edit.",
+  "$defs": {
+    "next-tests": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 1500
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,542 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from src/contracts by tests/skills.test.ts (UPDATE_SCHEMAS=1 npx vitest run tests/skills.test.ts). Do not edit.",
+  "$defs": {
+    "brief": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "problem": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "sourceIds": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S\\d{1,4}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            },
+            "customers": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "sourceIds": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S\\d{1,4}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            },
+            "promise": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "sourceIds": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S\\d{1,4}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            },
+            "solution": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "sourceIds": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S\\d{1,4}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            },
+            "channels": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "sourceIds": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S\\d{1,4}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            },
+            "revenue": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "sourceIds": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S\\d{1,4}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            },
+            "costs": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "sourceIds": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S\\d{1,4}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            },
+            "metrics": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "sourceIds": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S\\d{1,4}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            },
+            "advantage": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "sourceIds": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^S\\d{1,4}$"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "sourceIds"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "problem",
+            "customers",
+            "promise",
+            "solution",
+            "channels",
+            "revenue",
+            "costs",
+            "metrics",
+            "advantage"
+          ],
+          "additionalProperties": false
+        },
+        "competitors": {
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "price": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "string",
+                    "const": ""
+                  }
+                ]
+              },
+              "gap": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "sourceIds": {
+                "maxItems": 12,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^S\\d{1,4}$"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "price",
+              "url",
+              "gap",
+              "sourceIds"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "pastAttempts": {
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "whatHappened": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "whyItFailed": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "from": {
+                "type": "string",
+                "enum": [
+                  "snapshot",
+                  "search"
+                ]
+              },
+              "sourceIds": {
+                "maxItems": 12,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^S\\d{1,4}$"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "whatHappened",
+              "whyItFailed",
+              "from",
+              "sourceIds"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "complaints": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quote": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 220
+              },
+              "force": {
+                "type": "string",
+                "enum": [
+                  "push",
+                  "pull",
+                  "anxiety",
+                  "habit"
+                ]
+              },
+              "sourceId": {
+                "type": "string",
+                "pattern": "^S\\d{1,4}$"
+              }
+            },
+            "required": [
+              "quote",
+              "force",
+              "sourceId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "priceAnchors": {
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "what": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "price": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "sourceIds": {
+                "maxItems": 12,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^S\\d{1,4}$"
+                }
+              }
+            },
+            "required": [
+              "what",
+              "price",
+              "sourceIds"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "risks": {
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "cb-insights",
+                  "tarpit",
+                  "founder-fit",
+                  "other"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "detail": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "sourceIds": {
+                "maxItems": 12,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^S\\d{1,4}$"
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "title",
+              "detail",
+              "sourceIds"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "questions": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "canvas",
+        "competitors",
+        "pastAttempts",
+        "complaints",
+        "priceAnchors",
+        "risks",
+        "questions"
+      ],
+      "additionalProperties": false
+    },
+    "seeds": {
+      "type": "object",
+      "properties": {
+        "archetypes": {
+          "minItems": 5,
+          "maxItems": 30,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "target": {
+                "type": "boolean"
+              },
+              "complaintIds": {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^C\\d{1,4}$"
+                }
+              },
+              "workaround": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "worry": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "ages": {
+                "minItems": 1,
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "18-24",
+                    "25-34",
+                    "35-44",
+                    "45-54",
+                    "55-64",
+                    "65+"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "label",
+              "target",
+              "complaintIds",
+              "workaround",
+              "worry",
+              "weight"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "archetypes"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

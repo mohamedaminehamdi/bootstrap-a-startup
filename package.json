@@ -1,0 +1,42 @@
+{
+  "name": "test-screening",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "the Test Screening contributors",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "skills": "node scripts/build-skills.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:rpc": "node scripts/dev-rpc.mjs",
+    "build": "npm run skills && next build && node scripts/csp-hash.mjs && vite build --config pages-site/vite.config.ts",
+    "test": "npm run skills && vitest run",
+    "e2e": "npm run skills && playwright test",
+    "lint": "npm run skills && tsc --noEmit && eslint .",
+    "check": "npm run lint && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
+    "@fontsource-variable/big-shoulders-display": "5.3.1",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.4.6",
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "description": "Rehearse your launch on a simulated crowd, then test it on real people."
+}

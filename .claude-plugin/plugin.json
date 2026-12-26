@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0",
+  "name": "test-screening",
+  "description": "Rehearse your launch on a simulated crowd, then test it on real people.",
+  "author": {
+    "name": "the Test Screening contributors"
+  },
+  "license": "MIT"
+}

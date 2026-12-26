@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "id": "sample-run",
+  "createdAt": "2026-12-21T10:00:00Z",
+  "updatedAt": "2026-12-21T10:20:00Z",
+  "idea": {
+    "text": "No-show protection for independent hair stylists: reminders plus a small hold fee.",
+    "audience": "Independent hair stylists",
+    "price": "$9 a month"
+  },
+  "provider": "mock",
+  "models": {
+    "writer": "mock-writer",
+    "crowd": "mock-crowd"
+  },
+  "example": false,
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://example.org/forum/no-shows",
+      "title": "Forum thread: no-shows on Saturdays",
+      "quote": "Two no-shows on a Saturday is my rent for the week."
+    },
+    {
+      "id": "S2",
+      "url": "https://example.org/survey/salons",
+      "title": "Salon booking survey (sample)",
+      "quote": ""
+    }
+  ],
+  "research": {
+    "market": {
+      "text": "Stylists who rent a chair lose income to no-shows [S1].",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    "past": null,
+    "customers": {
+      "text": "Complaints focus on Saturdays [S1].",
+      "sourceIds": [
+        "S1",
+        "S2"
+      ]
+    }
+  },
+  "brief": {
+    "summary": "Chair-renting stylists lose weekend income to no-shows; reminders exist, a fair hold fee is the gap.",
+    "canvas": {
+      "problem": {
+        "text": "Weekend no-shows cost a day of rent",
+        "sourceIds": [
+          "S1"
+        ]
+      },
+      "customers": {
+        "text": "Independent stylists who rent a chair",
+        "sourceIds": []
+      },
+      "promise": {
+        "text": "Fewer empty Saturday slots",
+        "sourceIds": []
+      },
+      "solution": {
+        "text": "Text confirm plus a small hold fee",
+        "sourceIds": []
+      },
+      "channels": {
+        "text": "Stylist forums and group chats",
+        "sourceIds": []
+      },
+      "revenue": {
+        "text": "$9 a month",
+        "sourceIds": []
+      },
+      "costs": {
+        "text": "SMS fees",
+        "sourceIds": []
+      },
+      "metrics": {
+        "text": "No-shows per month",
+        "sourceIds": []
+      },
+      "advantage": {
+        "text": "Model's guess: none yet",
+        "sourceIds": []
+      }
+    },
+    "competitors": [
+      {
+        "name": "Generic booking app",
+        "price": "$25 a month",
+        "url": "",
+        "gap": "Built for salons with staff, not one chair",
+        "sourceIds": [
+          "S2"
+        ]
+      }
+    ],
+    "pastAttempts": [],
+    "complaints": [
+      {
+        "id": "C1",
+        "quote": "Two no-shows on a Saturday is my rent for the week.",
+        "force": "push",
+        "sourceId": "S1",
+        "excluded": false
+      },
+      {
+        "id": "C2",
+        "quote": "I hate chasing people for deposits.",
+        "force": "anxiety",
+        "sourceId": "S1",
+        "excluded": false
+      }
+    ],
+    "priceAnchors": [
+      {
+        "what": "Booking apps for salons",
+        "price": "$25 a month",
+        "sourceIds": [
+          "S2"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "kind": "founder-fit",
+        "title": "Does the founder have this problem?",
+        "detail": "Unknown: ask five stylists first.",
+        "sourceIds": []
+      }
+    ],
+    "questions": [
+      "When did a no-show last cost you money, and what did you do?"
+    ]
+  },
+  "variants": {
+    "A": {
+      "copy": {
+        "productName": "Chairside",
+        "headline": "Stop losing Saturday bookings to no-shows",
+        "subhead": "Reminders and a small hold fee for independent hair stylists, set up in ten minutes.",
+        "benefits": [
+          "Clients confirm by text in one tap",
+          "A no-show pays the hold fee, not you",
+          "Works with the booking book you already use"
+        ],
+        "audience": "Independent hair stylists who rent a chair",
+        "price": "$9 a month"
+      },
+      "fingerprint": "4c706081ac6fe6f3a20356f5e89b1a47d64ca1a68475e3a236ecb5efb7f0a159"
+    },
+    "B": {
+      "copy": {
+        "productName": "Chairside",
+        "headline": "Keep every chair booked, even on Saturdays",
+        "subhead": "A calmer week for independent hair stylists: clients confirm, and a missed slot pays a small hold fee.",
+        "benefits": [
+          "Clients confirm by text in one tap",
+          "A no-show pays the hold fee, not you",
+          "Works with the booking book you already use"
+        ],
+        "audience": "Independent hair stylists who rent a chair",
+        "price": "$9 a month"
+      },
+      "fingerprint": "f87115eadc99900311349853396d15a683f9b69064484afcdb6b7ffd1998a1fe"
+    }
+  },
+  "launch": {
+    "angles": {
+      "A": "Pain-led: lost Saturdays",
+      "B": "Outcome-led: a booked chair"
+    },
+    "post": {
+      "title": "A small fix for Saturday no-shows",
+      "body": "Testing an idea for stylists who rent a chair."
+    },
+    "ads": [
+      {
+        "variant": "A",
+        "headline": "No more empty Saturdays",
+        "body": "Reminders and a hold fee."
+      },
+      {
+        "variant": "B",
+        "headline": "Keep your chair booked",
+        "body": "Clients confirm by text."
+      },
+      {
+        "variant": "A",
+        "headline": "No-shows cost you rent",
+        "body": "A small fix, not built yet."
+      }
+    ]
+  },
+  "archetypes": [
+    {
+      "id": "A1",
+      "label": "Chair-renting stylist",
+      "target": true,
+      "complaintIds": [
+        "C1",
+        "C2"
+      ],
+      "workaround": "Texts clients the night before",
+      "worry": "A fee feels rude",
+      "weight": 0.6
+    },
+    {
+      "id": "A2",
+      "label": "Not the target",
+      "target": false,
+      "complaintIds": [],
+      "workaround": "None",
+      "worry": "None",
+      "weight": 0.4
+    }
+  ],
+  "personas": [
+    {
+      "id": "P1",
+      "archetypeId": "A1",
+      "label": "Chair-renting stylist",
+      "target": true,
+      "complaintId": "C1",
+      "avatarSeed": 11,
+      "traits": {
+        "budget": "tight",
+        "scepticism": "mid",
+        "channel": "stylist forum"
+      },
+      "workaround": "Texts every client the night before",
+      "worry": "Clients will find a hold fee rude"
+    },
+    {
+      "id": "P2",
+      "archetypeId": "A1",
+      "label": "Chair-renting stylist",
+      "target": true,
+      "complaintId": "C2",
+      "avatarSeed": 12,
+      "traits": {
+        "budget": "some",
+        "scepticism": "high",
+        "channel": "group chat"
+      },
+      "workaround": "Paper book and a deposit jar",
+      "worry": "Another app to learn"
+    },
+    {
+      "id": "P3",
+      "archetypeId": "A2",
+      "label": "Not the target · student",
+      "target": false,
+      "complaintId": null,
+      "avatarSeed": 13,
+      "traits": {
+        "budget": "tight",
+        "scepticism": "low",
+        "channel": "link from a friend"
+      },
+      "workaround": "Does not book appointments",
+      "worry": "None"
+    }
+  ],
+  "rounds": [
+    {
+      "n": 1,
+      "startedAt": "2026-12-21T10:05:00Z",
+      "finishedAt": "2026-12-21T10:06:00Z",
+      "model": "mock-crowd",
+      "variants": {
+        "A": {
+          "copy": {
+            "productName": "Chairside",
+            "headline": "Stop losing Saturday bookings to no-shows",
+            "subhead": "Reminders and a small hold fee for independent hair stylists, set up in ten minutes.",
+            "benefits": [
+              "Clients confirm by text in one tap",
+              "A no-show pays the hold fee, not you",
+              "Works with the booking book you already use"
+            ],
+            "audience": "Independent hair stylists who rent a chair",
+            "price": "$9 a month"
+          },
+          "fingerprint": "4c706081ac6fe6f3a20356f5e89b1a47d64ca1a68475e3a236ecb5efb7f0a159"
+        },
+        "B": {
+          "copy": {
+            "productName": "Chairside",
+            "headline": "Keep every chair booked, even on Saturdays",
+            "subhead": "A calmer week for independent hair stylists: clients confirm, and a missed slot pays a small hold fee.",
+            "benefits": [
+              "Clients confirm by text in one tap",
+              "A no-show pays the hold fee, not you",
+              "Works with the booking book you already use"
+            ],
+            "audience": "Independent hair stylists who rent a chair",
+            "price": "$9 a month"
+          },
+          "fingerprint": "f87115eadc99900311349853396d15a683f9b69064484afcdb6b7ffd1998a1fe"
+        }
+      },
+      "reactions": [
+        {
+          "id": "R1",
+          "personaId": "P1",
+          "variant": "A",
+          "at": 900,
+          "impression": "Reminders I could use, but the fee worries me.",
+          "intent": "I would join to hear when it is ready.",
+          "objection": null,
+          "price": null,
+          "anchor": 5
+        },
+        {
+          "id": "R2",
+          "personaId": "P1",
+          "variant": "B",
+          "at": 1300,
+          "impression": "Reminders I could use, but the fee worries me.",
+          "intent": "I would scroll on for now.",
+          "objection": "price",
+          "price": null,
+          "anchor": 4
+        },
+        {
+          "id": "R3",
+          "personaId": "P2",
+          "variant": "A",
+          "at": 1700,
+          "impression": "Reminders I could use, but the fee worries me.",
+          "intent": "I would scroll on for now.",
+          "objection": "have-a-tool",
+          "price": null,
+          "anchor": 2
+        },
+        {
+          "id": "R4",
+          "personaId": "P2",
+          "variant": "B",
+          "at": 2100,
+          "impression": "Reminders I could use, but the fee worries me.",
+          "intent": "I would join to hear when it is ready.",
+          "objection": null,
+          "price": null,
+          "anchor": 5
+        },
+        {
+          "id": "R5",
+          "personaId": "P3",
+          "variant": "A",
+          "at": 2500,
+          "impression": "Reminders I could use, but the fee worries me.",
+          "intent": "I would scroll on for now.",
+          "objection": "not-for-me",
+          "price": null,
+          "anchor": 1
+        },
+        {
+          "id": "R6",
+          "personaId": "P3",
+          "variant": "B",
+          "at": 2900,
+          "impression": "Reminders I could use, but the fee worries me.",
+          "intent": "I would scroll on for now.",
+          "objection": "not-for-me",
+          "price": null,
+          "anchor": 1
+        }
+      ],
+      "replies": [
+        {
+          "id": "Y1",
+          "parentId": "R1",
+          "personaId": "P2",
+          "at": 3300,
+          "text": "How do clients take the fee?"
+        }
+      ],
+      "skipped": {
+        "A": 0,
+        "B": 0
+      },
+      "tally": {
+        "A": {
+          "shown": 3,
+          "judged": 3,
+          "joined": 1,
+          "interested": 0,
+          "joinRate": {
+            "low": 0.06,
+            "mid": 0.33,
+            "high": 0.79
+          }
+        },
+        "B": {
+          "shown": 3,
+          "judged": 3,
+          "joined": 1,
+          "interested": 1,
+          "joinRate": {
+            "low": 0.06,
+            "mid": 0.33,
+            "high": 0.79
+          }
+        },
+        "paired": {
+          "onlyA": 1,
+          "onlyB": 1,
+          "p": 1,
+          "verdict": "no-clear-winner"
+        },
+        "objections": [
+          {
+            "tag": "not-for-me",
+            "count": 2
+          },
+          {
+            "tag": "price",
+            "count": 1
+          },
+          {
+            "tag": "have-a-tool",
+            "count": 1
+          }
+        ],
+        "price": null
+      },
+      "change": null,
+      "objections": {
+        "groups": [
+          {
+            "tag": "price",
+            "count": 1,
+            "summary": "The hold fee worries people who fear upsetting clients.",
+            "reactionIds": [
+              "R2"
+            ]
+          }
+        ],
+        "edits": [
+          {
+            "variant": "A",
+            "field": "benefits.1",
+            "from": "A no-show pays the hold fee, not you",
+            "to": "You choose the hold fee, or none at all",
+            "why": "Answers the fee worry."
+          }
+        ]
+      }
+    }
+  ],
+  "askWhy": [
+    {
+      "personaId": "P2",
+      "variant": "A",
+      "question": "Why would you scroll on?",
+      "answer": "I already use a paper book and a deposit jar.",
+      "at": "2026-12-21T10:07:00Z"
+    }
+  ],
+  "forecast": {
+    "model": "mock-crowd",
+    "personaCount": 3,
+    "fingerprints": {
+      "A": "4c706081ac6fe6f3a20356f5e89b1a47d64ca1a68475e3a236ecb5efb7f0a159",
+      "B": "f87115eadc99900311349853396d15a683f9b69064484afcdb6b7ffd1998a1fe"
+    },
+    "repeats": [
+      {
+        "A": {
+          "shown": 3,
+          "joined": 1
+        },
+        "B": {
+          "shown": 3,
+          "joined": 1
+        }
+      }
+    ],
+    "rates": {
+      "A": {
+        "low": 0.33,
+        "mid": 0.33,
+        "high": 0.33
+      },
+      "B": {
+        "low": 0.33,
+        "mid": 0.33,
+        "high": 0.33
+      }
+    },
+    "chanceBBeatsA": 0.5,
+    "winner": "none",
+    "target": 0.05,
+    "frozen": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "frozenAt": "2026-12-21T10:10:00Z"
+    }
+  },
+  "published": {
+    "slug": "sample-chairside",
+    "status": "live",
+    "showcase": false,
+    "publishedAt": "2026-12-21T10:10:01Z",
+    "expiresAt": "2027-01-04T10:10:01Z"
+  },
+  "report": {
+    "capturedAt": "2026-12-22T10:00:00Z",
+    "real": {
+      "A": {
+        "visitors": 20,
+        "signups": 1
+      },
+      "B": {
+        "visitors": 18,
+        "signups": 0
+      }
+    },
+    "bySource": [
+      {
+        "source": "friends",
+        "visitors": 30,
+        "signups": 1
+      },
+      {
+        "source": "direct",
+        "visitors": 8,
+        "signups": 0
+      }
+    ],
+    "flagged": 0,
+    "stage": "counts-only",
+    "level": {
+      "simulated": {
+        "low": 0.33,
+        "mid": 0.33,
+        "high": 0.33
+      },
+      "real": null,
+      "verdict": "not-yet"
+    },
+    "winner": {
+      "chanceBBeatsA": null,
+      "callAt": 0.95,
+      "visitorsStillNeeded": 162,
+      "realWinner": null,
+      "simPicked": "none",
+      "verdict": "not-called-yet"
+    },
+    "target": {
+      "rate": 0.05,
+      "hit": null
+    },
+    "nextTests": ""
+  },
+  "usage": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "webSearches": 0,
+    "costUsd": 0
+  }
+}

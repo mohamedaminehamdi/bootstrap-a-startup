@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from src/contracts by tests/skills.test.ts (UPDATE_SCHEMAS=1 npx vitest run tests/skills.test.ts). Do not edit.",
+  "$defs": {
+    "first-impression": {
+      "type": "object",
+      "properties": {
+        "reactions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "personaId": {
+                "type": "string",
+                "pattern": "^P\\d{1,4}$"
+              },
+              "impression": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "intent": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "objection": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "price",
+                      "trust",
+                      "have-a-tool",
+                      "not-for-me",
+                      "unclear",
+                      "timing",
+                      "privacy",
+                      "other"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "price": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "tooCheap": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "bargain": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "expensive": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "tooExpensive": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "tooCheap",
+                      "bargain",
+                      "expensive",
+                      "tooExpensive"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "personaId",
+              "impression",
+              "intent",
+              "objection",
+              "price"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "reactions"
+      ],
+      "additionalProperties": false
+    },
+    "judge": {
+      "type": "object",
+      "properties": {
+        "anchors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "anchor": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "required": [
+              "id",
+              "anchor"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "anchors"
+      ],
+      "additionalProperties": false
+    },
+    "replies": {
+      "type": "object",
+      "properties": {
+        "replies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "personaId": {
+                "type": "string"
+              },
+              "parentId": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 400
+              }
+            },
+            "required": [
+              "personaId",
+              "parentId",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "replies"
+      ],
+      "additionalProperties": false
+    },
+    "ask-why": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string",
+          "maxLength": 800
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
