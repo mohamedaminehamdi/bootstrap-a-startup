@@ -31,6 +31,17 @@ const drop = <T extends object, K extends keyof T>(o: T, ...keys: K[]) =>
 
 /** One valid output per $defs entry, taken from tests/fixtures/sample-run.json. */
 const SAMPLES: Record<string, unknown> = {
+  grill: {
+    done: true,
+    question: '',
+    suggested: '',
+    summary: {
+      text: 'Reminders and a small hold fee for independent hair stylists who lose bookings to no-shows.',
+      audience: 'Hair stylists who rent a chair and book by text',
+      price: '$12 a month',
+      understanding: 'Who: stylists who rent a chair\nToday: text reminders by hand\nPrice: $12 a month\nWrong if: not said',
+    },
+  },
   research: { text: run.research.market!.text, sources: run.sources },
   brief: { ...run.brief!, complaints: run.brief!.complaints.map((c) => drop(c, 'id', 'excluded')) },
   seeds: { archetypes: [0, 1, 2, 3, 4].map((i) => drop(run.archetypes[i % run.archetypes.length], 'id')) },

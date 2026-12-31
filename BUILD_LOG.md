@@ -518,3 +518,21 @@ Files: `src/components/studio/{Studio.tsx,Stages.tsx,studio.css}` (studio.css ne
   `test-results/loud-studio/`. tsc and eslint clean after the last tweak. dist-4721 deleted, its tsconfig lines removed.
 - For others: `e2e/smoke.spec.ts` still expects 'Not built yet.' on the home page (foundation's new home has no such line).
   `e2e/prod.spec.ts` updated to the new labels but not run with PROD=1. The full `npm run e2e` was not run to completion here.
+
+## Sun 27 Dec 2026, lead: Grill Me before the agents run
+
+The founder asked for an interview step: when someone submits an idea, grill them until the idea is understood, then run
+the agents. They picked the short version.
+
+- New skill `skills/grill-me` (prompt `grill`, writer model). At most 6 questions (`RUN_LIMITS.grillQuestions`), one per
+  call, each with a suggested answer; the model stops sooner once it knows who, today, smallest version and price. Code
+  checks the question/summary pairing and that nothing is asked after the last question (one re-ask, then the step fails).
+  Adapted from the `grilling` skill in mattpocock/skills (MIT, notice in `skills/licences/NOTICE.md`).
+- `idea.grill` (optional, so older runs load): `turns`, `draft` (summary) and `confirmed`. New event `idea` and step `grill`.
+  `nextStep` returns `grill` until the founder confirms; the confirmed summary replaces idea text, audience and price.
+- research, brief, seeds and launch-kit prompts read `idea.grill` as the founder's view, never as evidence. Crowd prompts
+  never see it.
+- Studio: Go now starts Grill Me on the Idea step (question screen with a "Yes:" sticker, a free-text box and "That's
+  enough, run it"), then "Here's what I understood" to edit and confirm ("Run the agents"). Practice has 5 canned questions.
+- Orchestrator step 0 grills in the Claude Code conversation. Pack README and main README updated.
+- Checks: lint, 104 unit tests (3 new engine tests), 14 of 14 dev e2e. Screenshots in `test-results/grill/`.

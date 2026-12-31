@@ -38,7 +38,18 @@ export const ClaimSchema = z.object({ text: text(600), sourceIds }).strict();
 export type Claim = z.infer<typeof ClaimSchema>;
 
 // ---------- Idea (S6) ----------
-export const IdeaSchema = z.object({ text: text(600), audience: optText(200), price: optText(60) }).strict();
+/** Grill Me (skill grill-me): a short interview before research. The last turn with a === '' is the open question. */
+export const GrillSchema = z
+  .object({
+    turns: z.array(z.object({ q: text(200), suggested: optText(200), a: optText(400) }).strict()).max(8),
+    /** The model's summary, edited by the founder before research. null while questions are still coming. */
+    draft: z.object({ text: text(600), audience: optText(200), price: optText(60), understanding: text(1500) }).strict().nullable(),
+    confirmed: z.boolean(),
+  })
+  .strict();
+export type Grill = z.infer<typeof GrillSchema>;
+/** `grill` is optional so runs from before 27 Dec 2026, and runs started without the interview, still load. */
+export const IdeaSchema = z.object({ text: text(600), audience: optText(200), price: optText(60), grill: GrillSchema.optional() }).strict();
 export type Idea = z.infer<typeof IdeaSchema>;
 
 // ---------- Research (S7, streamed cited prose, one track per topic) ----------

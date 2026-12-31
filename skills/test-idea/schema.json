@@ -38,6 +38,85 @@
             "price": {
               "type": "string",
               "maxLength": 60
+            },
+            "grill": {
+              "type": "object",
+              "properties": {
+                "turns": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "q": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "suggested": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "a": {
+                        "type": "string",
+                        "maxLength": 400
+                      }
+                    },
+                    "required": [
+                      "q",
+                      "suggested",
+                      "a"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "draft": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 600
+                        },
+                        "audience": {
+                          "type": "string",
+                          "maxLength": 200
+                        },
+                        "price": {
+                          "type": "string",
+                          "maxLength": 60
+                        },
+                        "understanding": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 1500
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "audience",
+                        "price",
+                        "understanding"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "confirmed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "turns",
+                "draft",
+                "confirmed"
+              ],
+              "additionalProperties": false
             }
           },
           "required": [

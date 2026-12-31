@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Browser } from '@playwright/test';
-import { ADMIN, fakeAnthropic, guard, port, publishBody, rpc, shim, shot, SHOTS, VIEWPORTS, visitAndJoin } from './helpers';
+import { ADMIN, fakeAnthropic, grillThrough, guard, port, publishBody, rpc, shim, shot, SHOTS, VIEWPORTS, visitAndJoin } from './helpers';
 
 test.describe.configure({ timeout: 900_000 });
 const api = `http://127.0.0.1:${port + 100}`; // the Data API's own origin (same server as the pages site, other host)
@@ -71,7 +71,8 @@ for (const viewport of VIEWPORTS) {
     await s.getByLabel(/Who has the problem/).fill('Independent hair stylists');
     await s.getByLabel(/Planned price/).fill('$12 a month');
     await s.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
-    await click('Start research');
+    await click(/Grill Me on this idea/);
+    await grillThrough(s);
     await s.getByRole('button', { name: /Write the launch kit/ }).waitFor({ timeout: 300_000 });
     await click(/Write the launch kit/);
     await s.getByRole('heading', { name: 'A or B?' }).waitFor({ timeout: 300_000 });

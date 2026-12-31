@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Generated from src/contracts by tests/skills.test.ts (UPDATE_SCHEMAS=1 npx vitest run tests/skills.test.ts). Do not edit.",
+  "$defs": {
+    "grill": {
+      "type": "object",
+      "properties": {
+        "done": {
+          "type": "boolean"
+        },
+        "question": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "suggested": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                },
+                "audience": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "price": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "understanding": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1500
+                }
+              },
+              "required": [
+                "text",
+                "audience",
+                "price",
+                "understanding"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "done",
+        "question",
+        "suggested",
+        "summary"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

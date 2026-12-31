@@ -1,7 +1,7 @@
 // Shared e2e bits. Owner: integrator. Studio on PORT, RPC shim + pages site on PORT+100 (playwright.config.ts).
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import type { APIRequestContext, BrowserContext, Page } from '@playwright/test';
+import { expect, type APIRequestContext, type BrowserContext, type Page } from '@playwright/test';
 import { TopicSchema } from '../src/contracts/run';
 import type { PromptId } from '../src/contracts/skills'; // type only: skills.ts imports JSON without the attribute Node wants
 import { EXAMPLE_COPY, fingerprint, type Copy } from '../src/contracts/template';
@@ -133,4 +133,22 @@ export async function fakeAnthropic(ctx: BrowserContext) {
     return route.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'text/event-stream', body: sse(body.model, blocks) });
   });
   return calls;
+}
+
+/** Grill Me on the mock: accept each suggested answer until the summary appears, then confirm it ("Run the agents"). */
+export async function grillThrough(page: Page, onQuestion?: (n: number) => Promise<void>, onSummary?: () => Promise<void>) {
+  const done = page.getByRole('button', { name: 'Run the agents' });
+  const yes = page.getByRole('button', { name: /^Yes:/ });
+  const question = async () => (await page.locator('#grill-h').allTextContents()).join('');
+  const yesReady = async () => (await yes.count()) > 0 && (await yes.isEnabled({ timeout: 500 }).catch(() => false));
+  for (let n = 1; n <= 8; n++) {
+    await expect.poll(async () => (await done.isVisible()) || (await yesReady()), { timeout: 120_000 }).toBe(true);
+    if (await done.isVisible()) break;
+    await onQuestion?.(n);
+    const before = await question();
+    await yes.click();
+    await expect.poll(async () => (await done.isVisible()) || (await question()) !== before, { timeout: 120_000 }).toBe(true);
+  }
+  await onSummary?.();
+  await done.click();
 }

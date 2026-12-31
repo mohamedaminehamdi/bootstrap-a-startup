@@ -40,6 +40,38 @@ const fill = (t: string, card: PersonaCard) => t.replace('{workaround}', card.wo
 /** The idea's first clause, plain, at most `max` characters. */
 const shortIdea = (text: string, max = 60) => clip(plain(text.split(/[:.!?;(]|\s-\s/)[0] || text), max);
 
+// ---------- Grill Me ----------
+/** Practice questions in a fixed order; the mock is "sure" after 5 answers, so Practice shows the early stop. */
+const GRILL: { label: string; q: string; s: (i: PromptInput<'grill'>['idea']) => string }[] = [
+  { label: 'Who', q: 'Who has this problem most? Picture one real person.', s: (i) => i.audience || 'People who run a small business on their own' },
+  { label: 'Today', q: 'What do they do about it today?', s: () => 'Text reminders by hand, a spreadsheet and a lot of patience' },
+  { label: 'How often', q: 'How often does it hurt, and what does it cost them?', s: () => 'Every week; one no-show costs a whole paid slot' },
+  { label: 'Smallest version', q: 'What is the smallest version you would build?', s: () => 'Automatic reminders plus a small hold fee at booking' },
+  { label: 'Price', q: 'What would you charge?', s: (i) => i.price || '$12 a month' },
+];
+function grill(input: PromptInput<'grill'>): Answer {
+  const n = input.answers.length;
+  if (input.questionsLeft > 0 && n < GRILL.length) {
+    const t = GRILL[n];
+    return { json: { done: false, question: t.q, suggested: t.s(input.idea), summary: null } };
+  }
+  const said = (k: number) => input.answers[k]?.a.trim() || 'not said';
+  const lines = GRILL.map((t, k) => `${t.label}: ${said(k)}`);
+  return {
+    json: {
+      done: true,
+      question: '',
+      suggested: '',
+      summary: {
+        text: input.idea.text,
+        audience: clip(input.answers[0]?.a.trim() || input.idea.audience, 200),
+        price: clip(input.answers[4]?.a.trim() || input.idea.price, 60),
+        understanding: clip([...lines, 'Wrong if: not said'].join('\n'), 1500),
+      },
+    },
+  };
+}
+
 // ---------- research ----------
 const RESEARCH = {
   market: {
@@ -367,6 +399,7 @@ function nextTests(): Answer {
 }
 
 const ANSWERS: { [K in LlmRequest['prompt']]: (input: PromptInput<K>, rand: Rand) => Answer } = {
+  grill,
   research,
   brief,
   seeds,
@@ -381,6 +414,7 @@ const ANSWERS: { [K in LlmRequest['prompt']]: (input: PromptInput<K>, rand: Rand
 
 /** Token counts per call, from TECH §2, so the cost meter shows what a real run would roughly cost. */
 const TOKENS: Record<LlmRequest['prompt'], [input: number, output: number, searches: number]> = {
+  grill: [2_500, 300, 0],
   research: [60_000, 5_000, 5],
   brief: [20_000, 4_000, 0],
   seeds: [10_000, 3_000, 0],

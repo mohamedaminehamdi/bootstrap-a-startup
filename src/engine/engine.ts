@@ -19,6 +19,7 @@ import {
   type Archetype,
   type Brief,
   type ForecastDraft,
+  type Grill,
   type Idea,
   type Reaction,
   type Report,
@@ -48,6 +49,7 @@ export type EngineOptions = {
 
 const TOPICS = TopicSchema.options;
 const MAX_TOKENS: Record<PromptId, number> = {
+  grill: 2_000,
   research: 16_000,
   brief: 16_000,
   seeds: 8_000,
@@ -98,9 +100,10 @@ export const briefInUse = (b: Brief): Brief => ({ ...b, complaints: b.complaints
 export const forecastIsCurrent = (r: Run) =>
   !!r.forecast && !!r.variants && r.forecast.fingerprints.A === r.variants.A.fingerprint && r.forecast.fingerprints.B === r.variants.B.fingerprint;
 
-export type NextStep = 'research' | 'brief' | 'launch' | 'crowd' | 'round' | 'fix-or-freeze' | 'freeze' | 'publish' | 'report';
+export type NextStep = 'grill' | 'research' | 'brief' | 'launch' | 'crowd' | 'round' | 'fix-or-freeze' | 'freeze' | 'publish' | 'report';
 /** Where a loaded run picks up. */
 export function nextStep(r: Run): NextStep {
+  if (r.idea.grill && !r.idea.grill.confirmed) return 'grill';
   if (TOPICS.some((t) => !r.research[t])) return 'research';
   if (!r.brief) return 'brief';
   if (!r.launch || !r.variants) return 'launch';
@@ -228,6 +231,55 @@ export function createEngine(o: EngineOptions) {
   async function resume(id: string): Promise<Run | null> {
     const r = await o.store?.get(id);
     return r ? load(r) : null;
+  }
+
+  // ---------- Grill Me: a short interview before research (skill grill-me) ----------
+  /** Saves the founder's answer to the open question (if any), then asks the model for the next question or, when it is sure,
+   *  out of questions or `finish` is set, the summary. Start the run with `idea.grill = { turns: [], draft: null, confirmed: false }`. */
+  async function grill(opts: { answer?: string; finish?: boolean } = {}): Promise<Run> {
+    await step('grill', async () => {
+      const r = cur();
+      const g = r.idea.grill;
+      if (!g || g.confirmed) throw new Error('The interview is already done.');
+      let turns = g.turns;
+      const open = turns.at(-1);
+      if (opts.answer?.trim() && open && !open.a) turns = [...turns.slice(0, -1), { ...open, a: opts.answer.trim().slice(0, 400) }];
+      // "That's enough": an unanswered question is dropped, not sent.
+      const answered = turns.filter((t) => t.a);
+      if (opts.finish) turns = answered;
+      if (turns !== g.turns) emit({ type: 'idea', idea: { ...r.idea, grill: { ...g, turns } } });
+      const questionsLeft = opts.finish ? 0 : Math.max(0, RUN_LIMITS.grillQuestions - answered.length);
+      // Untrusted model JSON: the question/summary pairing and the stop rule are checked here, and a miss is re-asked once.
+      const clean = (raw: unknown) => {
+        const x = (raw ?? {}) as { done?: unknown; question?: unknown; summary?: unknown };
+        const done = x.done === true;
+        if (!done && questionsLeft === 0) throw new ProviderError('bad-output', 'The interview asked another question after the last one.');
+        if (done ? !x.summary : !(typeof x.question === 'string' && x.question.trim())) throw new ProviderError('bad-output', 'The interview answer was incomplete.');
+        return done ? { ...x, question: '', suggested: '' } : { ...x, summary: null };
+      };
+      const out = await ask(
+        'grill',
+        { idea: { text: r.idea.text, audience: r.idea.audience, price: r.idea.price }, answers: answered.map(({ q, a }) => ({ q, a })), questionsLeft },
+        { clean, prose: (x) => strings(x), step: 'grill' },
+      );
+      const s = out.summary;
+      const next: Grill = s
+        ? { turns, draft: { text: s.text.trim(), audience: s.audience.trim(), price: s.price.trim(), understanding: s.understanding.trim() }, confirmed: false }
+        : { turns: [...turns, { q: out.question.trim(), suggested: out.suggested.trim(), a: '' }], draft: null, confirmed: false };
+      emit({ type: 'idea', idea: { ...cur().idea, grill: next } });
+    });
+    return cur();
+  }
+
+  /** The founder's edited summary becomes the idea every later step reads. No model call. */
+  async function confirmGrill(draft: NonNullable<Grill['draft']>): Promise<Run> {
+    const r = cur();
+    const g = r.idea.grill;
+    if (!g || g.confirmed) throw new Error('The interview is already done.');
+    const d = IdeaSchema.shape.grill.unwrap().shape.draft.unwrap().parse(draft);
+    emit({ type: 'idea', idea: { text: d.text, audience: d.audience, price: d.price, grill: { turns: g.turns.filter((t) => t.a), draft: d, confirmed: true } } });
+    await save();
+    return cur();
   }
 
   // ---------- S7: research and brief ----------
@@ -704,6 +756,8 @@ export function createEngine(o: EngineOptions) {
       return run;
     },
     start,
+    grill,
+    confirmGrill,
     load,
     resume,
     research,

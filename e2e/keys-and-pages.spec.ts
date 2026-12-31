@@ -57,7 +57,7 @@ test('a pasted key goes only to api.anthropic.com', async ({ page, context }) =>
   await expect(page.locator('.field-error')).toBeVisible({ timeout: 30_000 });
   await page.getByRole('button', { name: 'Use this key' }).click();
   await page.getByLabel(/Your idea in 1-3 sentences/).fill('Reminders and a small hold fee for independent hair stylists who lose bookings to no-shows.');
-  await page.getByRole('button', { name: 'Start research' }).click();
+  await page.getByRole('button', { name: /Grill Me on this idea/ }).click();
   await expect(page.locator('.error-box')).toBeVisible({ timeout: 60_000 });
 
   expect(anthropic.length).toBeGreaterThan(0);

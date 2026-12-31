@@ -26,6 +26,10 @@ until real runs are recorded, and the site labels them "placeholder data".
 
 ## How it works
 
+Before anything runs, **Grill Me** asks the founder at most 6 short questions about the idea, one at a time, each with a
+suggested answer to accept in one tap. It stops sooner once it is sure, then shows a summary the founder edits and confirms.
+Every later step reads that summary, so the research and the crowd work from what the founder means.
+
 1. **Research and launch kit.** Agents search the web for the market, past attempts and real complaints. Every claim links
    its source or says it is the model's guess. Then they write two versions of a "not built yet" waitlist page (A and B),
    a launch post and three ads. Each version carries a fingerprint of its exact words.
@@ -101,6 +105,7 @@ servers (the backend and pages site use `PORT + 100`). The dev admin token is
 ## Credits and licences
 
 - Inspired by MiroFish; none of its AGPL code is used. The feed borrows ideas from camel-ai/OASIS (Apache-2.0).
+- Grill Me adapts interview rules from the `grilling` skill in mattpocock/skills (MIT).
 - The skill pack adapts writing rules from coreyhaines31/marketingskills (MIT) and follows the Lean Canvas boxes
   (CC BY-SA 3.0, our own descriptions). Full notices: `skills/licences/NOTICE.md`. Cited books and papers:
   `skills/README.md`.

@@ -8,6 +8,7 @@ import {
   BriefSchema,
   ChangeSchema,
   ForecastDraftSchema,
+  IdeaSchema,
   LaunchSchema,
   ObjectionsSummarySchema,
   PersonaSchema,
@@ -26,7 +27,7 @@ import {
   type Run,
 } from './run';
 
-export const StepSchema = z.enum(['research', 'brief', 'launch', 'crowd', 'objections', 'forecast', 'publish', 'report']);
+export const StepSchema = z.enum(['grill', 'research', 'brief', 'launch', 'crowd', 'objections', 'forecast', 'publish', 'report']);
 export type Step = z.infer<typeof StepSchema>;
 const roundN = z.union([z.literal(1), z.literal(2)]);
 
@@ -39,6 +40,8 @@ export const RunEventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('research.delta'), topic: TopicSchema, text: z.string() }),
   /** A finished track; its sources are merged into run.sources (ids unique per run). */
   z.object({ type: z.literal('research.done'), topic: TopicSchema, track: ResearchTrackSchema, sources: z.array(SourceSchema) }),
+  /** Grill Me: a new question, an answer, the summary, or the confirmed idea. Replaces run.idea. */
+  z.object({ type: z.literal('idea'), idea: IdeaSchema }),
   z.object({ type: z.literal('brief'), brief: BriefSchema }),
   /** Visitor ticks / unticks complaints before the crowd is built. */
   z.object({ type: z.literal('complaints.excluded'), ids: z.array(z.string()) }),
@@ -99,6 +102,8 @@ export function applyEvent(run: Run, e: RunEvent, now = new Date().toISOString()
         research: { ...run.research, [e.topic]: e.track },
       });
     }
+    case 'idea':
+      return next({ idea: e.idea });
     case 'brief':
       return next({ brief: e.brief });
     case 'complaints.excluded': {

@@ -48,6 +48,13 @@ main[data-tone='violet'] .field-error, main[data-tone='violet'] .lead-s .field-e
 .idea-box .go { position: absolute; right: -14px; bottom: -26px; width: 120px; height: 120px; min-height: 0; padding: 0; border-radius: 50%; font: 900 2.9rem/1 var(--display); transform: rotate(-9deg); transition: transform 0.2s var(--ease-spring); }
 .idea-box .go:hover:not(:disabled) { transform: rotate(8deg) scale(1.06); }
 .idea-box .tag { position: absolute; left: 30px; top: -20px; }
+/* Grill Me */
+.grill-q { font: 900 var(--t-l)/0.95 var(--display); margin: 0; max-width: 22ch; text-wrap: balance; }
+.grill-suggest { max-width: min(100%, 860px); text-align: left; white-space: normal; line-height: 1.25; }
+.grill-yes { font-weight: 900; margin-right: 0.3em; }
+.grill-box textarea { min-height: 7rem; }
+.grill-sum { width: min(100%, 860px); }
+.grill-sum textarea { width: 100%; font: inherit; padding: 12px 14px; border: 3px solid var(--ink); border-radius: var(--r-m, 14px); background: #fff; color: var(--ink); resize: vertical; }
 
 /* ---------- research: a playful loading card ---------- */
 .loader { display: flex; gap: 14px; }

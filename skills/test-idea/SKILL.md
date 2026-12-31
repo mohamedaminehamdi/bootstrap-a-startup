@@ -36,9 +36,11 @@ Where things are:
 
 ### 0. The idea
 Take the idea from the arguments or ask for it: 1-3 sentences, who has the problem (optional), the planned price (optional).
+Then grill the founder with the `grill-me` skill, in this conversation: at most 6 questions, one at a time, each with your
+suggested answer, stopping sooner once you are sure. Show the summary, let them correct it, and use the confirmed version.
 Ask for the crowd size: 200 (the default, same as the studio) or 50 (faster; the ranges get wider). Say that the run uses
-their Claude Code usage: roughly 130 subagent calls at 200 people, or 35 at 50. Save `idea.json` as `{text, audience, price}`
-("" for anything not given).
+their Claude Code usage: roughly 130 subagent calls at 200 people, or 35 at 50. Save `idea.json` as `{text, audience, price, grill}`
+in the shape `grill-me` describes ("" for anything not given).
 
 ### 1. Research (skill `research`)
 For each topic `market`, `past` and `customers`, follow the `research` prompt with `{{topic}}` read as the topic, using

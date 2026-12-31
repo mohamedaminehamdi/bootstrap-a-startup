@@ -2,8 +2,8 @@
 
 Also an open skill pack for Claude Code.
 
-These are the same prompt files the Test Screening studio sends to the model. In Claude Code they run the whole flow: cited
-research on a startup idea, a brief, two landing-page variants, first impressions from simulated people seeded from real public
+These are the same prompt files the Test Screening studio sends to the model. In Claude Code they run the whole flow: a short
+interview about the idea, cited research on it, a brief, two landing-page variants, first impressions from simulated people seeded from real public
 complaints, one fix and re-run, and a forecast saved as `run.json`. Code computes every number; the models never do.
 
 Simulated people are not real people. The forecast is a guess, logged before the page went live.
@@ -13,6 +13,7 @@ Simulated people are not real people. The forecast is a guess, logged before the
 | Skill | Prompts | What it does |
 |---|---|---|
 | `test-idea` | none (the orchestrator) | Runs every step below in order, with checkpoints. Crowd batches run as subagents that see only the persona cards and the page. Ends with `run.json` in the studio's Run format. Run it yourself with `/test-screening:test-idea`; Claude does not start it on its own. |
+| `grill-me` | `grill` | Grills the founder before anything runs: at most 6 short questions, one at a time, each with a suggested answer to accept in one tap, then a summary the founder edits and confirms. Every later step reads it. |
 | `research` | `research` | Cited web research on one topic, given as a parameter: `market` (market and competitors), `past` (past attempts and why they stopped) or `customers` (complaints in people's own words, workarounds, prices paid). |
 | `brief-and-seeds` | `brief`, `seeds` | Turns the research into a one-page brief (canvas, competitors, past attempts, real complaints tagged push, pull, anxiety or habit, price anchors, risks, questions for real people), then plans crowd archetypes, each tied to real complaints. |
 | `launch-kit` | `launch-kit` | Two variants of one "not built yet" waitlist page with different angles, a launch post and three ads. No dark patterns, no invented proof. |

@@ -28,6 +28,8 @@ export const RUN_LIMITS = {
   hardStopUsd: 3,
   /** A remembered key expires after this many days. */
   keyMemoryDays: 7,
+  /** Grill Me asks at most this many questions before research (it may stop sooner). */
+  grillQuestions: 6,
 } as const;
 
 /** Each builder's base port. In dev, PORT runs the studio and PORT+100 runs the RPC shim plus the pages site. */

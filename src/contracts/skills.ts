@@ -22,9 +22,10 @@ import {
 import { CopySchema, VariantIdSchema } from './template';
 import type { ModelRole } from './provider';
 
-/** The 6 skills plus the orchestrator (Claude Code only). Folder name = frontmatter name. */
+/** The 7 skills plus the orchestrator (Claude Code only). Folder name = frontmatter name. */
 export const SKILLS = [
   'test-idea',
+  'grill-me',
   'research',
   'brief-and-seeds',
   'launch-kit',
@@ -36,6 +37,7 @@ export type SkillName = (typeof SKILLS)[number];
 
 /** Every prompt the studio sends, the skill file that holds it, and its placeholders. */
 export const PROMPTS = {
+  grill: { skill: 'grill-me', role: 'writer', webSearch: false, vars: [] },
   research: { skill: 'research', role: 'writer', webSearch: true, vars: ['topic'] },
   brief: { skill: 'brief-and-seeds', role: 'writer', webSearch: false, vars: [] },
   seeds: { skill: 'brief-and-seeds', role: 'writer', webSearch: false, vars: [] },
@@ -75,6 +77,25 @@ const Track = z.object({ text: z.string().max(30000), sources: z.array(SourceSch
 const PageText = z.string().max(4000);
 
 export const PROMPT_IO = {
+  grill: {
+    input: z.object({
+      idea: IdeaSchema.pick({ text: true, audience: true, price: true }),
+      answers: z.array(z.object({ q: z.string(), a: z.string() })).max(8),
+      questionsLeft: z.number().int().min(0).max(8),
+    }),
+    /** Code checks the pairing: done -> summary and no question; not done -> a question and no summary. */
+    output: z
+      .object({
+        done: z.boolean(),
+        question: z.string().max(200),
+        suggested: z.string().max(200),
+        summary: z
+          .object({ text: z.string().min(1).max(600), audience: z.string().max(200), price: z.string().max(60), understanding: z.string().min(1).max(1500) })
+          .strict()
+          .nullable(),
+      })
+      .strict(),
+  },
   research: { input: z.object({ idea: IdeaSchema, topic: TopicSchema }), output: null },
   brief: {
     input: z.object({ idea: IdeaSchema, market: Track, past: Track, customers: Track, snapshotRows: z.array(z.record(z.string(), z.string())).max(30) }),

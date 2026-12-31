@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
 import { MODELS, RUN_LIMITS } from '@/config/app';
 import type { RunEvent, Step } from '@/contracts/events';
 import { ProviderError, type Provider } from '@/contracts/provider';
-import type { Idea, Run } from '@/contracts/run';
+import type { Grill, Idea, Run } from '@/contracts/run';
 import { createEngine, type Engine } from '@/engine/engine';
 import { forgetKey, loadKey, looksLikeKey, rememberKey } from '@/engine/key';
 import { browserStore } from '@/engine/store';
@@ -32,6 +32,7 @@ const STEPS_DONE = [...STEPS.slice(0, 6), 'Report'];
 function reached(run: Run | null, mode: Mode | null): number {
   if (!mode) return 0;
   if (!run) return 1;
+  if (run.idea.grill && !run.idea.grill.confirmed) return 1;
   if (!run.variants) return 2;
   if (!run.rounds.length) return 3;
   const last = run.rounds[run.rounds.length - 1];
@@ -95,11 +96,20 @@ export function Studio({ lead = null, children }: { lead?: Lead; children?: Reac
     attempt();
   }, [engine]);
 
+  // Go starts the run with Grill Me: questions come on the Idea step; research starts once the founder confirms the summary.
   const startIdea = useCallback(
     (e: Engine, idea: Idea) =>
-      act('Researching', async () => {
-        const r = await e.start(idea);
+      act('Thinking', async () => {
+        const r = await e.start({ ...idea, grill: { turns: [], draft: null, confirmed: false } });
         history.replaceState(null, '', `/studio/?run=${encodeURIComponent(r.id)}`);
+        await e.grill();
+      }),
+    [act],
+  );
+  const confirmIdea = useCallback(
+    (e: Engine, draft: NonNullable<Grill['draft']>) =>
+      act('Researching', async () => {
+        await e.confirmGrill(draft);
         setView(2);
         await e.research();
         await e.brief();
@@ -202,7 +212,17 @@ export function Studio({ lead = null, children }: { lead?: Lead; children?: Reac
           }}
         />
       )}
-      {view === 1 && mode && <IdeaStep busy={busy} mode={mode} onStart={(idea) => startIdea(engine!, idea)} />}
+      {view === 1 && mode && (run?.idea.grill && !run.idea.grill.confirmed && engine ? (
+        <GrillStep
+          grill={run.idea.grill}
+          busy={busy}
+          onAnswer={(answer) => act('Thinking', () => engine.grill({ answer }))}
+          onFinish={() => act('Summing up', () => engine.grill({ finish: true }))}
+          onConfirm={(draft) => confirmIdea(engine, draft)}
+        />
+      ) : (
+        <IdeaStep busy={busy} mode={mode} onStart={(idea) => startIdea(engine!, idea)} />
+      ))}
       {view === 2 && props && <ResearchStep {...props} progress={progress} />}
       {view === 3 && props && <LaunchStep {...props} />}
       {view === 4 && props && <RehearsalStep {...props} />}
@@ -362,7 +382,7 @@ function IdeaStep({ busy, mode, onStart }: { busy: string | null; mode: Mode; on
             }
           }}
         />
-        <button type="submit" className={`${sticker('lemon')} go`} aria-label="Go: start research" disabled={!ok}>
+        <button type="submit" className={`${sticker('lemon')} go`} aria-label="Go: Grill Me on this idea" disabled={!ok}>
           Go
         </button>
         <Tag tone="violet" size="lg">
@@ -387,8 +407,137 @@ function IdeaStep({ busy, mode, onStart }: { busy: string | null; mode: Mode; on
   );
 }
 
+// ---------- Grill Me: one question per screen, then the summary to confirm ----------
+function GrillStep({
+  grill,
+  busy,
+  onAnswer,
+  onFinish,
+  onConfirm,
+}: {
+  grill: Grill;
+  busy: string | null;
+  onAnswer: (answer?: string) => void;
+  onFinish: () => void;
+  onConfirm: (draft: NonNullable<Grill['draft']>) => void;
+}) {
+  if (grill.draft) return <GrillSummary draft={grill.draft} busy={busy} onConfirm={onConfirm} />;
+  const last = grill.turns.at(-1);
+  const open = last && !last.a ? last : null;
+  const answered = grill.turns.filter((t) => t.a).length;
+  return (
+    <section className="scr" aria-labelledby="grill-h">
+      <Tag tone="violet" size="lg">
+        Grill Me {open ? answered + 1 : answered + (busy ? 1 : 0)} of up to {RUN_LIMITS.grillQuestions}
+      </Tag>
+      <h1 id="grill-h" className="grill-q" aria-live="polite">
+        {open ? open.q : busy ? 'Thinking...' : 'No question yet.'}
+      </h1>
+      {open && <GrillAnswer key={grill.turns.length} suggested={open.suggested} busy={busy} onAnswer={onAnswer} />}
+      <div className="row">
+        {!open && !busy && (
+          <button type="button" className={sticker('lemon')} onClick={() => onAnswer()}>
+            Ask the next question
+          </button>
+        )}
+        {answered > 0 && (
+          <button type="button" className={sticker('white', 'sm')} disabled={!!busy} onClick={onFinish}>
+            That&apos;s enough, run it
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function GrillAnswer({ suggested, busy, onAnswer }: { suggested: string; busy: string | null; onAnswer: (answer: string) => void }) {
+  const [text, setText] = useState('');
+  const ok = !busy && text.trim().length > 0;
+  return (
+    <>
+      {suggested && (
+        <button type="button" className={`${sticker('lemon', 'lg')} grill-suggest`} disabled={!!busy} onClick={() => onAnswer(suggested)}>
+          <span className="grill-yes">Yes:</span> {suggested}
+        </button>
+      )}
+      <form
+        className="idea-box grill-box"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (ok) onAnswer(text.trim());
+        }}
+      >
+        <label className="sr" htmlFor="grill-a">
+          Your answer
+        </label>
+        <textarea
+          id="grill-a"
+          rows={2}
+          value={text}
+          maxLength={400}
+          placeholder={suggested ? 'Or say it your way' : 'Your answer'}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              e.currentTarget.form?.requestSubmit();
+            }
+          }}
+        />
+        <button type="submit" className={`${sticker('pink')} go`} aria-label="Send my answer" disabled={!ok}>
+          Go
+        </button>
+      </form>
+    </>
+  );
+}
+
+function GrillSummary({ draft, busy, onConfirm }: { draft: NonNullable<Grill['draft']>; busy: string | null; onConfirm: (d: NonNullable<Grill['draft']>) => void }) {
+  const [d, setD] = useState(draft);
+  const set = (k: keyof typeof d) => (e: { target: { value: string } }) => setD({ ...d, [k]: e.target.value });
+  const ok = !busy && d.text.trim().length >= 10 && d.understanding.trim().length > 0;
+  return (
+    <section className="scr" aria-labelledby="sum-h">
+      <h1 id="sum-h" className="mega-s">
+        Here&apos;s what I understood.
+      </h1>
+      <form
+        className="form-grid grill-sum"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (ok) onConfirm({ text: d.text.trim(), audience: d.audience.trim(), price: d.price.trim(), understanding: d.understanding.trim() });
+        }}
+      >
+        <label className="field">
+          <span>The idea</span>
+          <textarea rows={3} maxLength={600} value={d.text} onChange={set('text')} />
+        </label>
+        <label className="field">
+          <span>Who has the problem</span>
+          <input maxLength={200} value={d.audience} onChange={set('audience')} />
+        </label>
+        <label className="field">
+          <span>Price</span>
+          <input maxLength={60} value={d.price} onChange={set('price')} />
+        </label>
+        <label className="field">
+          <span>The details</span>
+          <textarea rows={7} maxLength={1500} value={d.understanding} onChange={set('understanding')} />
+        </label>
+        <div className="btn-row">
+          <button type="submit" className={sticker('pink', 'lg')} disabled={!ok}>
+            Run the agents
+          </button>
+          <Tag>You can still edit this</Tag>
+        </div>
+      </form>
+    </section>
+  );
+}
+
 // ---------- S7 research, then the brief as cards ----------
 const STEP_LABEL: Record<Step, string> = {
+  grill: 'Grill Me',
   research: 'Research',
   brief: 'Brief',
   launch: 'Launch kit',

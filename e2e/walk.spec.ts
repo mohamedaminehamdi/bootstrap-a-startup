@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { ADMIN, guard, publishBody, rpc, shim, VIEWPORTS, visitAndJoin } from './helpers';
+import { ADMIN, grillThrough, guard, publishBody, rpc, shim, VIEWPORTS, visitAndJoin } from './helpers';
 
 const DIR = path.resolve(import.meta.dirname, '../test-results/round-4');
 test.skip(!process.env.WALK, 'the screenshot walk runs only with WALK=1');
@@ -81,7 +81,12 @@ for (const viewport of VIEWPORTS)
     await s.getByLabel(/Planned price/).fill('$12 a month');
     await snap(s, '03c-who-sheet');
     await s.locator('dialog[open]').getByRole('button', { name: 'Close' }).click();
-    await click('Start research');
+    await click(/Grill Me on this idea/);
+    await grillThrough(
+      s,
+      async (n) => (n <= 2 ? snap(s, `03d-grill-${n}`) : undefined),
+      () => snap(s, '03e-grill-summary'),
+    );
     await s.waitForTimeout(700);
     await snap(s, '04-research');
     await s.getByRole('button', { name: /Write the launch kit/ }).waitFor({ timeout: 120_000 });

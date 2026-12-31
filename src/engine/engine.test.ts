@@ -65,6 +65,61 @@ describe('full mock run', () => {
   });
 });
 
+describe('Grill Me', () => {
+  const fresh = { ...IDEA, grill: { turns: [], draft: null, confirmed: false } };
+
+  it('asks one question at a time, stops on its own, and the confirmed summary becomes the idea', async () => {
+    const engine = createEngine({ provider: createMockProvider({ seed: 3 }), store: memoryStore(), calls: quick });
+    await engine.start(fresh, { id: 'grill-1' });
+    expect(nextStep(engine.run!)).toBe('grill');
+    let run = await engine.grill();
+    for (let i = 0; i < 8 && !run.idea.grill!.draft; i++) run = await engine.grill({ answer: run.idea.grill!.turns.at(-1)!.suggested });
+    const g = run.idea.grill!;
+    expect(g.turns.length).toBeGreaterThan(0);
+    expect(g.turns.length).toBeLessThanOrEqual(6);
+    expect(g.turns.every((t) => t.a)).toBe(true);
+    expect(g.draft!.understanding).toMatch(/Who:/);
+    valid(run);
+    await engine.confirmGrill({ ...g.draft!, price: '$15 a month' });
+    run = engine.run!;
+    expect(run.idea.price).toBe('$15 a month');
+    expect(run.idea.grill!.confirmed).toBe(true);
+    expect(nextStep(run)).toBe('research');
+    valid(run);
+    await expect(engine.grill()).rejects.toThrow(/already done/);
+  });
+
+  it('"That\'s enough" drops the open question and asks for the summary', async () => {
+    const asked: number[] = [];
+    const mock = createMockProvider({ seed: 4 });
+    const provider: Provider = { ...mock, complete: (req) => (req.prompt === 'grill' && asked.push((req.input as { questionsLeft: number }).questionsLeft), mock.complete(req)) };
+    const engine = createEngine({ provider, calls: quick });
+    await engine.start(fresh);
+    await engine.grill();
+    await engine.grill({ answer: 'Stylists who rent a chair' });
+    const run = await engine.grill({ finish: true });
+    expect(asked).toEqual([6, 5, 0]);
+    expect(run.idea.grill!.turns).toHaveLength(1);
+    expect(run.idea.grill!.draft!.audience).toBe('Stylists who rent a chair');
+  });
+
+  it('a question after the last one is re-asked once, then the step fails', async () => {
+    let calls = 0;
+    const provider: Provider = {
+      id: 'mock',
+      models: { writer: 'w', crowd: 'c' },
+      complete: async () => {
+        calls++;
+        return { text: JSON.stringify({ done: false, question: 'One more?', suggested: '', summary: null }), citations: [], model: 'w', usage: { inputTokens: 1, outputTokens: 1, webSearches: 0, costUsd: 0 }, stopReason: 'end' } satisfies LlmResult;
+      },
+    };
+    const engine = createEngine({ provider, calls: quick });
+    await engine.start(fresh);
+    await expect(engine.grill({ finish: true })).rejects.toThrow(/after the last one/);
+    expect(calls).toBe(2);
+  });
+});
+
 describe('A/A check (amendment fix 8)', () => {
   it('one variant against itself, 20 times on the mock', async () => {
     let noWinner = 0, noChange = 0;
